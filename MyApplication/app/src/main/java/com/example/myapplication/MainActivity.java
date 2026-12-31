@@ -15,6 +15,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.example.myapplication.ui.BluetoothPickerBottomSheet;
 import com.example.myapplication.elm327.ELM327;
+import com.example.myapplication.dashboard.chartLine;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +25,7 @@ public class MainActivity extends AppCompatActivity {
 
     BluetoothSerial _btSer;
     private ELM327 _obd2;
+    private chartLine<Float> _kwChart;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -37,6 +39,10 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+
+        _kwChart = new chartLine<>("Battery KW", "KW");
+        _kwChart.init();
+        _kwChart.update(0.0f);
         _btSer = new BluetoothSerial(this);
         _obd2 = new ELM327(_btSer);
         // Start the obd2 worker thread
@@ -107,6 +113,6 @@ public class MainActivity extends AppCompatActivity {
     public ELM327 getOBD2(){
         return _obd2;
     }
-
+    public chartLine<Float> getKWChart(){return _kwChart;}
 
 }
