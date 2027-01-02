@@ -22,7 +22,7 @@ public class chartLine<E extends Number> {
         void updateLineChart(List<T> values, List<Double> relativeSeconds);
     }
 
-    private static final long WINDOW_DURATION_MS = 30_000L;
+    private static final long WINDOW_DURATION_MS = 10_000L;
 
     private final String title;
     private final String unitLabel;

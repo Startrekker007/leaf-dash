@@ -46,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
         _btSer = new BluetoothSerial(this);
         _obd2 = new ELM327(_btSer);
         // Start the obd2 worker thread
-        _obd2.startMonitoringThreads();
+        _obd2.startMonitoringThreads(_kwChart);
         // Initialize bluetooth handler
         ArrayList<BluetoothDevice> devices = _btSer.getPairedDevices();
 

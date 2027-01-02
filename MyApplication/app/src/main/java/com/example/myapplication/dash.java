@@ -144,7 +144,8 @@ public class dash extends Fragment {
 
         LineDataSet<Object> dataSet = new LineDataSet(entries, label);
         dataSet.setDrawValuesEnabled(false);
-
+        dataSet.setDrawCirclesEnabled(false);
+        dataSet.setLineWidth(3.0f);
         LineData data = new LineData(dataSet);
         chart.setData(data);
         chart.invalidate();

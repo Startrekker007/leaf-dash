@@ -18,6 +18,7 @@ import android.util.Log;
 
 import com.example.myapplication.BluetoothSerial;
 
+import com.example.myapplication.dashboard.chartLine;
 import com.example.myapplication.ui.RecyclerAdaptor;
 
 public class ELM327 {
@@ -104,12 +105,16 @@ public class ELM327 {
         }
     }
 
-    public void startMonitoringThreads(){
+    public void startMonitoringThreads(chartLine<Float> chart){
         appendTerminalLine("SYS> ELM327 Console Started");
         Log.d("DEBUG", "startMonitoringThreads: ");
 
         _executor.execute(() -> {
+            Float ctr = -10.0f;
             while(!_destroyRequested && !Thread.currentThread().isInterrupted()){
+                ctr += 0.5f;
+                if(ctr >= 10.0f){ctr = -10.0f;}
+                chart.update(ctr);
                 // First check if a device is actually conneced
                 if(!_device_connected){
                     // Check if a BT device has been selected
